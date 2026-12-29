@@ -1,56 +1,61 @@
-# Week 0 – Development Environment Setup
+# Week 0 – SHAKTI SoC Build (Task 4)
 
-## 1. Project Information
-- Project: SHAKTI-003
-- Team: T05
-- Problem Statement: PS4 – Part B
-- Project: PWM Timers and Watchdog
-- Team Lead: Pravartak Bais
+**Team:** T05 – PWM Timers and Watchdog  
+**Member:** Pravartak Bais  
+**Platform:** VSDSquadron FM Kit (iCE40UP5K-SG48)  
+**Environment:** Ubuntu 24.04 on WSL2
 
-## 2. Team Members
-1. Pravartak Bais – Team Lead
-2. Navya Rai
-3. Navya Singh
+## 1. Objective
 
-## 3. Week 0 Objectives
-- Create the team GitHub repository.
-- Set up the required folder structure.
-- Install the required development tools.
-- Build the SHAKTI SoC using fm_kit.
-- Program the VSDSquadron FPGA Mini.
-- Verify UART communication.
+To build the SHAKTI E-class SoC using the provided FM Kit source and verify successful FPGA synthesis, place-and-route and timing performance.
 
-## 4. Development Tools
-| Tool | Version | Status |
-|---|---|---|
-| Yosys | To be updated | Pending |
-| nextpnr | To be updated | Pending |
-| Icarus Verilog | To be updated | Pending |
-| RISC-V GCC | To be updated | Pending |
+## 2. Tools Used
 
-## 5. Repository
-Repository Name: shakti003-t05-timers
+| Tool | Version |
+|---|---|
+| Yosys (YOWASP) | 0.72.0.0.post1310 |
+| nextpnr-ice40 (YOWASP) | 0.11.1.0.post826 |
+| Icarus Verilog | 12.0 |
+| RISC-V GCC | 13.2.0 |
+| IceStorm tools | Installed |
 
-Repository URL:https://github.com/pravartak1204/shakti003-t05-timers
+## 3. Build Procedure
 
-## 6. FPGA Build and Testing
-- Target Board: VSDSquadron FPGA Mini
-- Configuration: fm_kit
-- Build Status: Pending
-- FPGA Programming: Pending
-- UART Verification: Pending
+1. Extracted the provided SHAKTI VSDSquadron FM Kit source.
+2. Entered the `fm_kit` directory.
+3. Checked the required tool installations using `make check-tools`.
+4. Installed and configured the YOWASP versions of Yosys and nextpnr.
+5. Executed `make clean`.
+6. Executed `make hardware`.
+7. Verified timing and resource utilisation from `build/pnr.log`.
 
-## 7. FPGA Resource Utilisation
-To be updated after successful FPGA build.
+## 4. Results
 
-## 8. Evidence
-- FPGA board photograph: Pending
-- UART terminal screenshot: Pending
-- FPGA utilisation report: Pending
+**Maximum core clock frequency:** 14.21 MHz  
+**Required frequency:** 12.00 MHz  
+**Timing status:** PASS
 
-## 9. Conclusion
-The GitHub repository and initial project
-directory structure have been created.
-Development environment setup and FPGA
-verification will be completed as part
-of Week 0 activities.
+### FPGA Resource Utilisation
+
+| Resource | Used | Available | Utilisation |
+|---|---:|---:|---:|
+| Logic cells (ICESTORM_LC) | 4365 | 5280 | 82% |
+| RAM blocks (ICESTORM_RAM) | 20 | 30 | 66% |
+
+## 5. Generated Build Files
+
+- `base.asc`
+- `pnr.log`
+- `seed.mem`
+- `synth.log`
+- `vsd_shakti_top.json`
+
+## 6. Conclusion
+
+The SHAKTI E-class SoC was successfully synthesized and implemented using the FM Kit source. The final place-and-route result achieved a maximum core clock frequency of 14.21 MHz, passing the required 12 MHz timing constraint.
+
+**Note:** Physical FPGA programming and USB-UART verification have not yet been performed because an FPGA board was unavailable.
+
+## 7. Evidence
+
+Build terminal screenshots are stored in the `evidence/` directory.
